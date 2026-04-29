@@ -8,7 +8,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -22,10 +22,10 @@
             transform: translateY(-5px);
             box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.1);
         }
-        .os-window-header {
-            background: linear-gradient(to bottom, #e2e8f0, #cbd5e1);
+        .mrz-font {
+            font-family: 'JetBrains+Mono', 'Courier New', monospace;
+            letter-spacing: 2px;
         }
-        .windows-blue { background-color: #0078d4; }
         .folder-line {
             position: relative;
             padding-left: 20px;
@@ -138,7 +138,7 @@
                         <span class="bg-blue-100 text-blue-600 p-2 rounded-lg">⚙️</span> Système d'Exploitation (OS)
                     </h3>
                     <p class="text-slate-600 text-lg leading-relaxed">
-                        Windows n'est pas un simple logiciel de bureau ; c'est le <b>logiciel de base</b>. Il traduit vos commandes physiques (clic, touche) en actions numériques compréhensibles par le matériel. Sans lui, aucun autre programme (Word, Chrome) ne peut fonctionner.
+                        Windows n'est pas un simple logiciel de bureau ; c'est le <b>logiciel de base</b>. Il traduit vos commandes physiques en actions numériques compréhensibles par le matériel. Sans lui, aucun autre programme ne peut fonctionner.
                     </p>
                     <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="p-6 bg-blue-50 rounded-2xl">
@@ -173,8 +173,6 @@
         <section id="files" class="mt-20 grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div class="bg-white rounded-3xl p-8 md:p-10 shadow-sm border border-slate-100">
                 <h3 class="text-3xl font-black text-slate-900 mb-6">Gestion & Organisation</h3>
-                <p class="text-slate-600 mb-8">L'<b>Explorateur de fichiers</b> permet de "voyager" dans la mémoire selon une logique de <b>parenté</b> (Arborescence).</p>
-                
                 <div class="bg-slate-50 p-6 rounded-2xl font-mono text-sm">
                     <div class="flex items-center gap-2 text-blue-600 font-bold"><span class="text-xl">💿</span> Disque C: (La Racine)</div>
                     <div class="folder-line mt-2">
@@ -184,13 +182,11 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="mt-8">
                     <h4 class="font-bold text-slate-800 mb-4">Extensions (La Signature)</h4>
                     <div class="flex flex-wrap gap-2">
                         <span class="px-3 py-1 bg-red-100 text-red-600 rounded-lg font-bold text-xs">.pdf</span>
                         <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-lg font-bold text-xs">.docx</span>
-                        <span class="px-3 py-1 bg-green-100 text-green-600 rounded-lg font-bold text-xs">.xlsx</span>
                         <span class="px-3 py-1 bg-yellow-100 text-yellow-600 rounded-lg font-bold text-xs">.jpg</span>
                     </div>
                 </div>
@@ -200,54 +196,38 @@
                 <h3 class="text-3xl font-black text-slate-900 mb-6">Volume Numérique</h3>
                 <div class="bg-orange-50 border-l-8 border-orange-400 p-6 rounded-2xl mb-8">
                     <p class="text-orange-900 font-black text-4xl mb-1">1024 Mo = 1 Go</p>
-                    <p class="text-orange-700 text-sm italic">L'unité de base est l'octet (8 bits).</p>
                 </div>
-                <div class="space-y-6">
-                    <div class="p-6 bg-slate-50 rounded-2xl flex items-center gap-4">
-                        <div class="text-4xl">🗑️</div>
-                        <div>
-                            <p class="font-bold text-slate-800 uppercase text-xs tracking-widest">Zone de sécurité</p>
-                            <p class="text-slate-600 text-sm">La <b>Corbeille</b> stocke les fichiers supprimés temporairement, permettant une restauration.</p>
-                        </div>
+                <div class="p-6 bg-slate-50 rounded-2xl flex items-center gap-4">
+                    <div class="text-4xl">🗑️</div>
+                    <div>
+                        <p class="font-bold text-slate-800 uppercase text-xs tracking-widest">Zone de sécurité</p>
+                        <p class="text-slate-600 text-sm">La <b>Corbeille</b> stocke les fichiers supprimés temporairement.</p>
                     </div>
-                    <p class="text-sm text-slate-500 leading-relaxed">
-                        ⚠️ <b>Attention :</b> Plus un disque est proche de sa capacité maximale, plus l'ordinateur ralentit. Surveillez toujours l'espace disponible.
-                    </p>
                 </div>
             </div>
         </section>
 
         <!-- Section 4: Sécurité & Hygiène -->
         <section id="security" class="mt-20 bg-slate-900 text-white rounded-[40px] p-8 md:p-16 relative overflow-hidden">
-            <div class="relative z-10 max-w-4xl mx-auto">
-                <h2 class="text-4xl font-black mb-12 text-center italic">Sécurité & Bonnes Pratiques 🛡️</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-                    <div class="space-y-6">
-                        <div class="flex gap-6">
-                            <div class="text-3xl">🔌</div>
-                            <div>
-                                <h4 class="text-xl font-bold mb-2 text-blue-400">Sauvegardes Externes</h4>
-                                <p class="text-slate-400 text-sm">L'utilisation de clés USB ou de disques durs externes est impérative pour protéger vos données contre les pannes.</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-6">
-                            <div class="text-3xl">🚷</div>
-                            <div>
-                                <h4 class="text-xl font-bold mb-2 text-blue-400">Emplacement des Fichiers</h4>
-                                <p class="text-slate-400 text-sm">Règle d'or : évitez d'enregistrer sur le disque racine C:. En cas de plantage, ces données sont les plus dures à récupérer.</p>
-                            </div>
+            <div class="relative z-10 max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-black mb-12 italic">Sécurité & Bonnes Pratiques 🛡️</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 text-left">
+                    <div class="flex gap-6">
+                        <div class="text-3xl">🔌</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2 text-blue-400">Sauvegardes Externes</h4>
+                            <p class="text-slate-400 text-sm">Indispensable pour protéger vos données contre les pannes.</p>
                         </div>
                     </div>
-                    <div class="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10">
-                        <h4 class="text-xl font-bold mb-4 flex items-center gap-2">🧹 Hygiène Numérique</h4>
-                        <p class="text-slate-300 text-sm mb-6">Classer ses documents par thématiques (Photos, Travail, Administratif) préserve les performances et votre temps.</p>
-                        <div class="p-4 bg-blue-600/20 rounded-xl border border-blue-600/30">
-                            <p class="text-xs italic text-blue-300">"Un ordinateur bien rangé est un ordinateur plus rapide et sécurisé."</p>
+                    <div class="flex gap-6">
+                        <div class="text-3xl">🧹</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2 text-blue-400">Hygiène Numérique</h4>
+                            <p class="text-slate-400 text-sm">Classer ses documents par thématiques préserve les performances.</p>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="absolute top-0 right-0 w-96 h-96 bg-blue-600/20 rounded-full blur-[120px]"></div>
         </section>
 
         <!-- Section 5: EXAMEN DE SYNTHÈSE -->
@@ -255,22 +235,32 @@
             <div class="bg-gradient-to-br from-orange-500 to-red-600 rounded-[40px] p-8 md:p-16 text-white shadow-2xl">
                 <div class="max-w-4xl mx-auto">
                     <div class="text-center mb-12">
-                        <span class="px-4 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-widest">Examen de Synthèse</span>
-                        <h2 class="text-5xl font-black mt-4">Prêt pour la Certification ?</h2>
-                        <p class="mt-4 text-orange-100 text-lg">Testez vos connaissances sur l'ensemble du cours (20 questions).</p>
+                        <span class="px-4 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-widest">Validation des acquis</span>
+                        <h2 class="text-5xl font-black mt-4">Examen de Synthèse</h2>
                     </div>
 
                     <div id="quiz-app" class="bg-white text-slate-900 rounded-3xl p-8 md:p-12 shadow-2xl">
-                        <!-- L'écran d'accueil du quiz -->
+                        <!-- Écran d'accueil du quiz avec Identification -->
                         <div id="quiz-start-screen" class="text-center py-10">
-                            <div class="text-6xl mb-6">🏆</div>
-                            <h3 class="text-2xl font-bold mb-8">Informatique de Base & Windows</h3>
-                            <button onclick="startQuiz()" class="px-12 py-4 bg-orange-500 text-white font-black rounded-2xl hover:bg-orange-600 transition-all hover:scale-105 shadow-xl shadow-orange-200">
+                            <div class="text-6xl mb-6">📝</div>
+                            <h3 class="text-2xl font-bold mb-2 text-slate-800">Identification de l'élève</h3>
+                            <p class="text-slate-500 mb-8">Veuillez saisir vos informations pour générer votre certificat final.</p>
+                            
+                            <div class="max-w-md mx-auto mb-10 space-y-4">
+                                <div class="text-left">
+                                    <label class="text-xs font-bold uppercase text-slate-400 ml-2">Nom & Prénom</label>
+                                    <input type="text" id="user-fullname" placeholder="Ex: Jean Dupont" 
+                                           class="w-full p-4 mt-1 bg-slate-50 border-2 border-slate-100 rounded-2xl focus:border-orange-400 outline-none transition font-bold text-lg">
+                                </div>
+                            </div>
+
+                            <button onclick="startQuiz()" id="btn-start" class="px-12 py-4 bg-orange-500 text-white font-black rounded-2xl hover:bg-orange-600 transition-all hover:scale-105 shadow-xl shadow-orange-200">
                                 COMMENCER L'EXAMEN
                             </button>
+                            <p id="name-error" class="text-red-500 text-xs mt-4 hidden">Veuillez saisir votre nom pour continuer.</p>
                         </div>
 
-                        <!-- L'écran des questions (caché par défaut) -->
+                        <!-- Écran des questions -->
                         <div id="quiz-question-screen" class="hidden">
                             <div class="flex justify-between items-center mb-8 border-b pb-4">
                                 <span id="question-counter" class="text-slate-400 font-bold uppercase text-xs tracking-widest">Question 1 / 20</span>
@@ -279,18 +269,32 @@
                                 </div>
                             </div>
                             <h4 id="question-text" class="text-2xl font-bold mb-8 leading-tight">...</h4>
-                            <div id="options-grid" class="grid grid-cols-1 gap-4">
-                                <!-- Options peuplées par JS -->
-                            </div>
+                            <div id="options-grid" class="grid grid-cols-1 gap-4"></div>
                         </div>
 
-                        <!-- L'écran des résultats (caché par défaut) -->
-                        <div id="quiz-result-screen" class="hidden text-center py-10">
-                            <div id="result-icon" class="text-7xl mb-6">🎯</div>
+                        <!-- Écran des résultats avec Signature MRZ -->
+                        <div id="quiz-result-screen" class="hidden text-center py-6">
+                            <div id="result-icon" class="text-7xl mb-4">🎯</div>
                             <h3 class="text-3xl font-black mb-2">Examen Terminé !</h3>
-                            <p id="result-score" class="text-xl font-bold text-slate-500 mb-8">Score : 0 / 20</p>
-                            <div id="result-message" class="mb-10 text-slate-600 italic"></div>
-                            <button onclick="startQuiz()" class="px-10 py-3 bg-slate-100 text-slate-800 font-bold rounded-xl hover:bg-slate-200 transition">
+                            
+                            <div class="bg-slate-50 border-2 border-slate-100 rounded-3xl p-8 mb-8 mt-6">
+                                <p class="text-slate-400 uppercase tracking-widest text-xs font-bold mb-2">Certificat de réussite pour :</p>
+                                <p id="result-name-display" class="text-3xl font-black text-blue-600 mb-4 uppercase">JEAN DUPONT</p>
+                                <div class="h-1 w-20 bg-blue-600 mx-auto rounded-full mb-6"></div>
+                                <p id="result-score" class="text-2xl font-black text-slate-800">Score : 0 / 20</p>
+                                <p id="result-message" class="text-slate-500 italic mt-2"></p>
+                            </div>
+
+                            <!-- Signature Numérique MRZ Style -->
+                            <div class="mt-10 p-6 bg-slate-900 rounded-2xl text-left border-l-8 border-orange-500 shadow-xl overflow-hidden">
+                                <p class="text-orange-500 font-black text-[10px] uppercase tracking-[4px] mb-4">Digital Identity Signature / Zone MRZ</p>
+                                <div id="mrz-block" class="mrz-font text-[12px] md:text-[14px] text-white/80 break-all leading-relaxed opacity-70">
+                                    P&lt;FRA&lt;&lt;DUPONT&lt;JEAN&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+                                    20260429&lt;0MS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;20&lt;20&lt;&lt;&lt;&lt;1
+                                </div>
+                            </div>
+
+                            <button onclick="location.reload()" class="mt-10 px-10 py-3 bg-slate-100 text-slate-800 font-bold rounded-xl hover:bg-slate-200 transition">
                                 Recommencer l'examen
                             </button>
                         </div>
@@ -300,38 +304,28 @@
         </section>
     </div>
 
-    <footer class="bg-slate-900 text-slate-500 py-16 px-4 text-center">
-        <p class="mb-6 font-bold uppercase tracking-widest text-xs">Cours Interactif de Synthèse Informatique</p>
-        <div class="flex justify-center gap-10 text-sm mb-10">
-            <span>💻 Hardware</span>
-            <span>🪟 Windows OS</span>
-            <span>📂 Management</span>
-        </div>
-        <p class="text-slate-700 text-xs">&copy; 202X - Module de Formation au Numérique</p>
+    <footer class="bg-slate-900 text-slate-700 py-12 px-4 text-center border-t border-white/5">
+        <p class="mb-4 font-bold uppercase tracking-widest text-xs text-slate-500">Module de Formation au Numérique</p>
+        <p class="text-[10px] mrz-font opacity-30">P&lt;MRZ&lt;SYSTEM&lt;SECURED&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;V.09.2025</p>
     </footer>
 
     <script>
-        // DONNÉES DE L'EXAMEN (20 QUESTIONS)
         const questions = [
-            // I. Vrai ou Faux
             { q: "L'informatique est la science du traitement MANUEL de l'information.", options: ["Vrai", "Faux"], correct: 1 },
             { q: "La RAM (mémoire vive) perd son contenu lorsque l'ordinateur est éteint.", options: ["Vrai", "Faux"], correct: 0 },
             { q: "Windows est un exemple de logiciel d'application spécifique.", options: ["Vrai", "Faux"], correct: 1 },
             { q: "Un Go (Gigaoctet) est plus grand qu'un Mo (Mégaoctet).", options: ["Vrai", "Faux"], correct: 0 },
             { q: "Le processeur est le composant qui exécute les instructions des programmes.", options: ["Vrai", "Faux"], correct: 0 },
-            // II. Compléter
             { q: "De quels mots vient la contraction 'Informatique' ?", options: ["Information / Automatique", "Information / Technique", "Internet / Statistique"], correct: 0 },
             { q: "Comment appelle-t-on un groupe de 8 bits ?", options: ["Un Byte (ou Octet)", "Un Pixel", "Un Giga"], correct: 0 },
             { q: "Dans quelle catégorie range-t-on le clavier et la souris ?", options: ["Périphériques d'Entrée", "Périphériques de Sortie", "Périphériques de Stockage"], correct: 0 },
             { q: "Sur quel élément principal tous les autres composants sont-ils branchés ?", options: ["La Carte Mère", "Le Disque Dur", "Le Ventilateur"], correct: 0 },
             { q: "Comment appelle-t-on un logiciel créé sur mesure pour une entreprise ?", options: ["Logiciel Spécifique", "Logiciel Standard", "Pilote (Driver)"], correct: 0 },
-            // III. QCM
             { q: "Laquelle de ces unités représente la plus grande capacité ?", options: ["1024 Ko", "1 Go", "1 To"], correct: 2 },
             { q: "Quel composant stocke les données de manière permanente ?", options: ["Le microprocesseur", "Le disque dur (HDD/SSD)", "La RAM"], correct: 1 },
             { q: "Quel est le rôle d'un 'Driver' (Pilote) ?", options: ["Nettoyer les virus", "Accélérer Internet", "Permettre au système de gérer un matériel"], correct: 2 },
             { q: "Lequel est un logiciel standard ?", options: ["Logiciel de la Poste", "Microsoft Excel", "Le BIOS"], correct: 1 },
             { q: "Quels chiffres utilise le système binaire ?", options: ["0 à 9", "0 et 1", "1 à 10"], correct: 1 },
-            // IV. Questions Courtes
             { q: "Quelle est la différence majeure entre un SSD et un HDD ?", options: ["SSD : électronique/rapide | HDD : mécanique/lent", "Le SSD est plus gros", "Le HDD consomme moins"], correct: 0 },
             { q: "Citez deux périphériques de SORTIE.", options: ["Souris / Clavier", "Écran / Imprimante", "Micro / Scanner"], correct: 1 },
             { q: "À quoi sert le ventilateur au-dessus du processeur ?", options: ["À nettoyer la poussière", "À accélérer les calculs", "À refroidir le composant"], correct: 2 },
@@ -341,16 +335,27 @@
 
         let currentQIndex = 0;
         let score = 0;
+        let userName = "";
 
         function scrollToSection(id) {
             document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
         }
 
         function startQuiz() {
+            const nameInput = document.getElementById('user-fullname');
+            const error = document.getElementById('name-error');
+            
+            if (nameInput.value.trim().length < 3) {
+                error.classList.remove('hidden');
+                nameInput.classList.add('border-red-500');
+                return;
+            }
+            
+            userName = nameInput.value.trim();
             currentQIndex = 0;
             score = 0;
+            
             document.getElementById('quiz-start-screen').classList.add('hidden');
-            document.getElementById('quiz-result-screen').classList.add('hidden');
             document.getElementById('quiz-question-screen').classList.remove('hidden');
             showQuestion();
         }
@@ -365,51 +370,44 @@
             grid.innerHTML = '';
             q.options.forEach((opt, index) => {
                 const btn = document.createElement('button');
-                btn.className = "quiz-option w-full text-left p-6 rounded-2xl bg-slate-50 font-bold hover:shadow-md transition";
-                btn.innerHTML = `<span class="inline-block w-8 h-8 rounded-lg bg-white border border-slate-200 text-center leading-8 mr-4 text-blue-600">${index + 1}</span> ${opt}`;
+                btn.className = "quiz-option w-full text-left p-5 rounded-2xl bg-slate-50 font-bold hover:shadow-md transition flex items-center";
+                btn.innerHTML = `<span class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center mr-4 text-blue-600 text-sm">${index + 1}</span> ${opt}`;
                 btn.onclick = () => handleAnswer(index);
                 grid.appendChild(btn);
             });
         }
 
         function handleAnswer(choice) {
-            if (choice === questions[currentQIndex].correct) {
-                score++;
-            }
-            
+            if (choice === questions[currentQIndex].correct) score++;
             currentQIndex++;
-            if (currentQIndex < questions.length) {
-                showQuestion();
-            } else {
-                showResult();
-            }
+            if (currentQIndex < questions.length) showQuestion();
+            else showResult();
+        }
+
+        function generateMRZ(name, score) {
+            const date = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+            const sanitizedName = name.toUpperCase().replace(/[^A-Z]/g, "<");
+            const line1 = `P<FRA<${sanitizedName}${"<".repeat(Math.max(0, 35 - sanitizedName.length))}`.slice(0, 44);
+            const line2 = `${date}<${score.toString().padStart(2, '0')}<FRA<${Math.random().toString(36).substring(2, 12).toUpperCase()}<<<<<<<<<<<<<<${score >= 10 ? 'Y' : 'N'}`;
+            return `${line1}<br>${line2.slice(0, 44)}`;
         }
 
         function showResult() {
             document.getElementById('quiz-question-screen').classList.add('hidden');
             document.getElementById('quiz-result-screen').classList.remove('hidden');
             
-            const scoreText = document.getElementById('result-score');
-            scoreText.innerText = `Score : ${score} / ${questions.length}`;
+            document.getElementById('result-name-display').innerText = userName;
+            document.getElementById('result-score').innerText = `Score : ${score} / ${questions.length}`;
+            document.getElementById('mrz-block').innerHTML = generateMRZ(userName, score);
             
             const msg = document.getElementById('result-message');
             const icon = document.getElementById('result-icon');
-            
             const percentage = (score / questions.length) * 100;
             
-            if (percentage >= 90) {
-                icon.innerText = "👑";
-                msg.innerText = "Exceptionnel ! Vous êtes un expert certifié.";
-            } else if (percentage >= 70) {
-                icon.innerText = "🎓";
-                msg.innerText = "Félicitations, vous maîtrisez les fondamentaux !";
-            } else if (percentage >= 50) {
-                icon.innerText = "👍";
-                msg.innerText = "Examen réussi, mais quelques révisions sont conseillées.";
-            } else {
-                icon.innerText = "📖";
-                msg.innerText = "Prenez le temps de relire les sections du cours.";
-            }
+            if (percentage >= 90) { icon.innerText = "🏆"; msg.innerText = "Expert Certifié - Excellence atteinte !"; }
+            else if (percentage >= 70) { icon.innerText = "🎓"; msg.innerText = "Félicitations, vous maîtrisez parfaitement le sujet."; }
+            else if (percentage >= 50) { icon.innerText = "👍"; msg.innerText = "Examen réussi. Vous avez les bases requises."; }
+            else { icon.innerText = "📖"; msg.innerText = "N'hésitez pas à relire le cours pour vous améliorer."; }
         }
     </script>
 </body>
